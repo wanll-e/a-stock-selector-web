@@ -1,0 +1,13 @@
+{
+  "name": "a-share-short-term-selector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大A短线选股网站版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

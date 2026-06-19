@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大A短线选股</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>大A短线选股</span>
+      </div>
+      <div class="actions">
+        <button id="scanBtn" class="primary">开始筛选</button>
+        <button id="exportBtn">导出</button>
+      </div>
+      <time id="clock"></time>
+    </header>
+
+    <section class="grid">
+      <aside class="side">
+        <section class="panel gauge-panel">
+          <div class="gauge" style="--score:0">
+            <div class="gauge-value" id="scoreValue">--</div>
+            <div class="gauge-caption" id="scoreCaption">等待扫描</div>
+          </div>
+        </section>
+
+        <section class="panel params">
+          <h2>筛选参数</h2>
+          <label>
+            <span>成交额(亿)</span>
+            <input id="minAmount" type="number" value="3" min="0" step="0.5">
+          </label>
+          <label>
+            <span>流通市值下限(亿)</span>
+            <input id="minFloat" type="number" value="30" min="0" step="5">
+          </label>
+          <label>
+            <span>流通市值上限(亿)</span>
+            <input id="maxFloat" type="number" value="300" min="0" step="10">
+          </label>
+          <label>
+            <span>扫描上限</span>
+            <input id="scanLimit" type="number" value="600" min="50" step="50">
+          </label>
+        </section>
+      </aside>
+
+      <section class="main">
+        <section class="metrics">
+          <article class="metric"><span>主板池</span><strong id="mainBoardCount">--</strong></article>
+          <article class="metric"><span>形态扫描</span><strong id="candidateCount">--</strong></article>
+          <article class="metric"><span>入选数量</span><strong id="resultCount">--</strong></article>
+          <article class="metric"><span>最高分</span><strong id="topScore">--</strong></article>
+          <article class="metric"><span>热点行业</span><strong id="topSector">--</strong></article>
+          <article class="metric"><span>市场环境</span><strong id="marketScore">--</strong></article>
+        </section>
+
+        <section class="theme-strip">
+          <span>主线板块核心股</span>
+          <span>强势回踩</span>
+          <span>平台突破</span>
+          <span>分歧转强</span>
+        </section>
+
+        <section class="panel candidates">
+          <div class="panel-title">候选股票矩阵</div>
+          <div id="candidateList" class="candidate-list">
+            <div class="empty">点击“开始筛选”后展示评分最高的前 20 只股票。</div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeModal" class="close">×</button>
+      <div class="detail-head">
+        <div>
+          <h2 id="detailName">--</h2>
+          <p id="detailCode">--</p>
+        </div>
+        <strong id="detailPrice">--</strong>
+        <strong id="detailScore">--</strong>
+      </div>
+      <div id="detailGrid" class="detail-grid"></div>
+      <p id="detailReason" class="reason"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
