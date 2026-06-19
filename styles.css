@@ -19,6 +19,7 @@ html, body {
   margin: 0;
   width: 100%;
   min-height: 100%;
+  overflow-x: hidden;
   background: radial-gradient(circle at 78% 2%, rgba(0, 122, 210, .22), transparent 26rem),
               linear-gradient(180deg, #020914, #03162c 55%, #02101f);
   color: var(--text);
@@ -290,6 +291,7 @@ button:disabled { opacity: .55; cursor: wait; }
   padding: 12px 16px;
   cursor: pointer;
   transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  position: relative;
 }
 
 .stock-card:hover {
@@ -313,6 +315,7 @@ button:disabled { opacity: .55; cursor: wait; }
 
 .data-cell strong {
   font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .up { color: var(--red); }
@@ -431,5 +434,248 @@ button:disabled { opacity: .55; cursor: wait; }
   }
   .stock-card {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 10px;
+  }
+
+  .topbar {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  button {
+    height: 36px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  #clock {
+    grid-column: 1 / -1;
+    min-width: 0;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .side {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 12px;
+  }
+
+  .gauge-panel {
+    min-height: 190px;
+  }
+
+  .gauge {
+    width: 166px;
+    height: 166px;
+  }
+
+  .gauge-value {
+    font-size: 34px;
+  }
+
+  .gauge-caption {
+    margin-top: 46px;
+    font-size: 14px;
+  }
+
+  .params {
+    padding: 14px;
+  }
+
+  .params label {
+    grid-template-columns: minmax(0, 1fr) minmax(92px, 112px);
+    gap: 8px;
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .params input {
+    width: 100%;
+  }
+
+  .main {
+    grid-template-rows: auto auto auto;
+    gap: 10px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric {
+    min-height: 72px;
+    padding: 8px;
+  }
+
+  .metric span {
+    font-size: 12px;
+  }
+
+  .metric strong {
+    font-size: 22px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  .theme-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    gap: 8px 10px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .theme-strip span::before {
+    margin-right: 6px;
+  }
+
+  .candidates {
+    padding: 38px 10px 12px;
+  }
+
+  .candidate-list {
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .stock-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    min-height: auto;
+    padding: 14px;
+  }
+
+  .stock-name {
+    grid-column: 1 / -1;
+    padding-right: 26px;
+    min-width: 0;
+  }
+
+  .stock-name strong {
+    font-size: 20px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stock-name span,
+  .data-cell span {
+    font-size: 11px;
+  }
+
+  .data-cell {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .data-cell strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .stock-card .data-cell:nth-of-type(5) {
+    grid-column: 1 / -1;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 22px;
+  }
+
+  .modal {
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-height: calc(100vh - 20px);
+    overflow: auto;
+    padding: 18px;
+  }
+
+  .detail-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-right: 38px;
+  }
+
+  .detail-head h2 {
+    font-size: 24px;
+  }
+
+  .detail-head strong {
+    font-size: 21px;
+  }
+
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 88px;
+  }
+
+  #clock {
+    grid-column: auto;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 340px) {
+  .stock-card {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-card .data-cell:nth-of-type(5) {
+    grid-column: auto;
   }
 }
