@@ -337,6 +337,10 @@ button:disabled { opacity: .55; cursor: wait; }
   padding: 24px;
 }
 
+.modal[hidden] {
+  display: none;
+}
+
 .modal-card {
   width: min(920px, 100%);
   border: 1px solid rgba(0, 151, 245, .85);
